@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WellnessCart</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <img src="logo2.png" alt="WellnessCart Logo" class="logo">
+
+    <input type="search" 
+           placeholder="Search for vitamins, supplements & wellness products" 
+           class="searchbar" id="searchInput">
+
+    <div class="nav-icons">
+        <a href="#"><img src="favourite.png" alt="Favourite"></a>
+        <a href="#"><img src="cart.png" alt="Cart"><span id="cartCount">0</span></a>
+        <a href="#"><img src="profile.png" alt="Profile"></a>
+    </div>
+</nav>
+
+<section class="shop-category" id="shopCategory">
+    <h2>Shop by Category</h2>
+
+    <div class="content">
+        <aside class="sidebar">
+            <ul>
+                <li>Vitamins</li>
+                <li>Supplements</li>
+                <li>Ayurveda</li>
+                <li>Personal Care</li>
+                <li>Fitness</li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <div class="category-menu">
+                <a href="#">All Products</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Best Sellers</a>
+                <a href="#">Offers</a>
+                <a href="#">Health Tips</a>
+            </div>
+
+            <div class="banner">
+                <img src="banner.png" alt="Wellness Banner">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="products" id="productsSection">
+    <h2 id="productTitle">Most Selling Products</h2>
+
+    <div class="product-grid" id="productGrid">
+
+        <div class="product-card">
+            <img src="vitamin-c.jpg" alt="Vitamin C">
+            <h3>Vitamin C Tablets</h3>
+            <p>Boost immunity & energy</p>
+            <span class="price">₹499</span>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="protien-powder.jpg" alt="Protein Powder">
+            <h3>Protein Powder</h3>
+            <p>Muscle growth & recovery</p>
+            <span class="price">₹1,299</span>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="ashwagandha.jpg" alt="Ashwagandha">
+            <h3>Ashwagandha Capsules</h3>
+            <p>Stress relief & strength</p>
+            <span class="price">₹699</span>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="multivitamin.jpg" alt="Multivitamin">
+            <h3>Multivitamin Tablets</h3>
+            <p>Daily health support</p>
+            <span class="price">₹899</span>
+            <button>Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer" id="footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <img src="logo2.png" alt="WellnessCart Logo" class="footer-logo">
+            <p>
+                WellnessCart is your trusted destination for premium vitamins,
+                supplements, and wellness products. Live healthy, live better.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Offers</a></li>
+                <li><a href="#">Health Tips</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Customer Care</h3>
+            <ul>
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Orders</a></li>
+                <li><a href="#">Wishlist</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Return Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Stay Connected</h3>
+            <p>Subscribe for exclusive offers & wellness tips</p>
+            <div class="newsletter">
+                <input type="email" placeholder="Enter your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 WellnessCart. All Rights Reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("searchInput")
+    const productCards = document.querySelectorAll(".product-card")
+    const cartCount = document.getElementById("cartCount")
+    const shopCategory = document.getElementById("shopCategory")
+    const footer = document.getElementById("footer")
+    const productTitle = document.getElementById("productTitle")
+    let cartItems = 0
+
+    searchInput.addEventListener("keyup", function () {
+        const value = searchInput.value.toLowerCase()
+
+        if (value.length > 0) {
+            shopCategory.style.display = "none"
+            footer.style.display = "none"
+            productTitle.textContent = "Search Results"
+        } else {
+            shopCategory.style.display = "block"
+            footer.style.display = "block"
+            productTitle.textContent = "Most Selling Products"
+        }
+
+        productCards.forEach(card => {
+            const title = card.querySelector("h3").textContent.toLowerCase()
+            card.style.display = title.includes(value) ? "block" : "none"
+        })
+    })
+
+    document.querySelectorAll(".product-card button").forEach(button => {
+        button.addEventListener("click", function () {
+            cartItems++
+            cartCount.textContent = cartItems
+            this.textContent = "Added"
+            this.disabled = true
+        })
+    })
+</script>
+
+</body>
+</html>
